@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "threshold": 0.5,
+  "best_epoch": 36,
+  "epochs_run": 46,
+  "keras": {
+    "accuracy": 0.9912280701754386,
+    "sensitivity": 0.9761904761904762,
+    "specificity": 1.0,
+    "precision": 1.0,
+    "f1": 0.9879518072289156,
+    "roc_auc": 0.9953703703703705,
+    "average_precision": 0.9940476190476192,
+    "tn": 72,
+    "fp": 0,
+    "fn": 1,
+    "tp": 41
+  },
+  "logistic": {
+    "accuracy": 0.9824561403508771,
+    "sensitivity": 0.9761904761904762,
+    "specificity": 0.9861111111111112,
+    "precision": 0.9761904761904762,
+    "f1": 0.9761904761904762,
+    "roc_auc": 0.996031746031746,
+    "average_precision": 0.9944915072947418,
+    "tn": 71,
+    "fp": 1,
+    "fn": 1,
+    "tp": 41
+  }
+}
