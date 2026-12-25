@@ -50,6 +50,23 @@ On Linux or macOS, activate the environment with `source .venv/bin/activate`. Th
 
 Training writes `results/classifier.keras` locally and replaces the saved metrics, predictions and history. Run the tests again to check the regenerated outputs. CI verifies the published data, held-out row membership, metric calculations, threshold behavior and epoch selection without retraining. Two CPU runs in the same environment produced identical predictions. Different environments may produce slightly different results.
 
+## Five-fold cross-validation
+
+Across five stratified folds, mean accuracy was **97.14%** (range 94.51–100%), mean sensitivity was **95.29%** and mean ROC AUC was **0.9901**. These results measure variation within the 455 development rows. The 114 final test cases remain outside every fold.
+
+Each fold predicts 91 unseen development rows. The other 364 rows are split again for training and early stopping. Normalization uses only the inner training subset. Run `python validate.py` to regenerate [fold scores](results/folds.csv), [out-of-fold predictions](results/out_of_fold.csv) and [permutation importance](results/importance.csv).
+
+### Which measurements influenced the network?
+
+| Feature shuffled | Mean ROC AUC decrease | SD across folds |
+|---|---:|---:|
+| Worst texture | 0.00450 | 0.00476 |
+| Mean texture | 0.00399 | 0.00285 |
+| Worst radius | 0.00278 | 0.00230 |
+| Worst perimeter | 0.00219 | 0.00157 |
+
+Each feature was shuffled ten times within each outer validation fold. A larger decrease means predictions depended more on that measurement. Correlated measurements can substitute for each other. The fold variation is large enough that the exact ranking is uncertain.
+
 ## Inspect the error
 
 The command above scores row 73, the false negative in the saved run. The network assigned a malignant score of 0.0191 to a malignant sample. This illustrates why high accuracy on one small benchmark cannot establish clinical reliability. The scores are uncalibrated and the models have no external clinical validation. This project is for education only.
