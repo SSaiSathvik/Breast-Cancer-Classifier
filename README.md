@@ -1,6 +1,6 @@
 # Breast Cancer Classifier
 
-[![Verify reported results](https://github.com/SSaiSathvik/Breast-Cancer-Classifier/actions/workflows/check.yml/badge.svg)](https://github.com/SSaiSathvik/Breast-Cancer-Classifier/actions/workflows/check.yml)
+[![Verification](https://github.com/SSaiSathvik/Breast-Cancer-Classifier/actions/workflows/check.yml/badge.svg)](https://github.com/SSaiSathvik/Breast-Cancer-Classifier/actions/workflows/check.yml) ![Stack](https://img.shields.io/badge/Python-TensorFlow%20%C2%B7%20Keras-494484) [![Validation results](https://img.shields.io/badge/Validation%20results-166564)](#five-fold-cross-validation)
 
 A TensorFlow and Keras neural network classifies samples as benign or malignant from 30 numeric features in the Wisconsin Diagnostic Breast Cancer dataset. The project compares the network with logistic regression on the same held-out rows.
 
