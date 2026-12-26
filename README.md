@@ -2,9 +2,9 @@
 
 [![Verification](https://github.com/SSaiSathvik/Breast-Cancer-Classifier/actions/workflows/check.yml/badge.svg)](https://github.com/SSaiSathvik/Breast-Cancer-Classifier/actions/workflows/check.yml) ![Stack](https://img.shields.io/badge/Python-TensorFlow%20%C2%B7%20Keras-494484) [![Validation results](https://img.shields.io/badge/Validation%20results-166564)](#five-fold-cross-validation)
 
-A TensorFlow and Keras neural network classifies samples as benign or malignant from 30 numeric features in the Wisconsin Diagnostic Breast Cancer dataset. The project compares the network with logistic regression on the same held-out rows.
+**Keras averaged 97.1% accuracy across five folds** on the 455 development samples. On one separate held-out split, Keras classified **113/114** correctly and logistic regression classified **112/114** correctly.
 
-**The neural network classified 113 of 114 test samples correctly.** Both models missed the same malignant sample. Logistic regression also flagged one benign sample as malignant. That single case accounts for the difference in accuracy.
+Both models missed the same malignant sample. One additional false positive accounted for the difference. On a small, well-studied dataset like Wisconsin Diagnostic Breast Cancer (569 samples, 30 numeric features), a one-case difference offers little evidence that the neural network generalizes better.
 
 ## Held-out results
 
